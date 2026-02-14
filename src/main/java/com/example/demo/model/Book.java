@@ -3,23 +3,29 @@ package com.example.demo.model;
 public class Book {
 
     private String name;
-    private double price;
+    private double mrp;
     private int discount;
     private String image;
+    private double rating;
 
-    public Book(String name, double price, int discount, String image) {
+    public Book(String name, double mrp, int discount, String image, double rating) {
         this.name = name;
-        this.price = price;
+        this.mrp = mrp;
         this.discount = discount;
         this.image = image;
+        this.rating = rating;
     }
 
     public String getName() {
         return name;
     }
 
+    public double getMrp() {
+        return mrp;
+    }
+
     public double getPrice() {
-        return price;
+        return mrp - (mrp * discount / 100.0);
     }
 
     public int getDiscount() {
@@ -28,5 +34,9 @@ public class Book {
 
     public String getImage() {
         return image;
+    }
+
+    public double getRating() {
+        return rating;
     }
 }
