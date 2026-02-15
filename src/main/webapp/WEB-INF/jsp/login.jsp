@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
 
-    <!-- Vue 3 CDN -->
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 
-    <!-- Basic CSS -->
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -69,6 +68,39 @@
         button:hover {
             background-color: #145ca4;
         }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 20px;
+            }
+
+            #app {
+                max-width: 100%;
+                padding: 20px;
+            }
+
+            h2 {
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            #app {
+                padding: 15px;
+            }
+
+            h2 {
+                font-size: 18px;
+            }
+
+            button {
+                font-size: 12px;
+            }
+        }
     </style>
 </head>
 
@@ -128,7 +160,7 @@ createApp({
 
             const userIdRegex = /^[A-Za-z0-9]{6,}$/;
             const passwordRegex =
-                /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{15,}$/;
+                /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{7,}$/;
 
             if (!this.userId) {
                 this.errors.userId = "UserId required";
@@ -140,7 +172,7 @@ createApp({
                 this.errors.password = "Password required";
             } else if (!passwordRegex.test(this.password)) {
                 this.errors.password =
-                    "15+ chars, upper, lower, number & special char required";
+                    "Password must be at least 7 characters with uppercase, lowercase, number & special character";
             }
 
             if (!this.role) {
